@@ -22,6 +22,10 @@ A custom 8-bit, single-cycle CPU implemented in SystemVerilog for the Digital Ta
 | SPI test clock | 5 MHz |
 | Physical target | 1 × 1 Tiny Tapeout tile, SKY130 |
 
+**Microarchitecture Diagram**
+
+![Microarchitecture schematic](images/Microarchitecture_Diagram.jpg)
+
 ## Instruction Set Architecture (ISA)
 
 All instructions are exactly eight bits. There are eight primary opcodes and thirteen instruction forms. The general-purpose registers are R0–R3.
@@ -35,11 +39,10 @@ All instructions are exactly eight bits. There are eight primary opcodes and thi
 
 **R-Type Instruction (Arithmetic and Logic)**
 
- 7     5 4     3 2     1 0
-+-------+-------+-------+-+
-|opcode |  Rd   |Rs2/imm|M|
-+-------+-------+-------+-+
-   3 b     2 b     2 b  1 b
+| Bits | [7:5] | [4:3] | [2:1] | [0] |
+|:--|:--:|:--:|:--:|:--:|
+| **Field** | Opcode | Rd | Rs2 / imm2 | M |
+| **Width** | 3 bits | 2 bits | 2 bits | 1 bit |
 
 - Rd is both the first operand and destination.
 - M = 0: bits [2:1] select the second register.
@@ -57,11 +60,10 @@ Addition and subtraction wrap modulo 256. The ISA does not include condition fla
 
 **I-Type Instruction (LDI, LD, ST)**
 
- 7     5 4     3 2         0
-+-------+-------+-----------+
-|opcode | Rd/Rs | imm3/addr |
-+-------+-------+-----------+
-   3 b     2 b       3 b
+| Bits | [7:5] | [4:3] | [2:0] |
+|:--|:--:|:--:|:--:|
+| **Field** | Opcode | Rd / Rs | imm3 / addr |
+| **Width** | 3 bits | 2 bits | 3 bits |
 
 | Opcode [7:5] | Instruction | Behavior |
 |---|---|---|
